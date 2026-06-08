@@ -1,0 +1,17 @@
+name: 예측 성과 자동 체크
+
+on:
+  schedule:
+    - cron: '0 0 * * 1-5'  # UTC 00:00 = KST 09:00 (월~금)
+  workflow_dispatch:
+
+jobs:
+  check-performance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 예측 성과 업데이트
+        run: |
+          curl -X POST "${{ secrets.APP_URL }}/api/cron/performance-check" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            --fail --show-error
